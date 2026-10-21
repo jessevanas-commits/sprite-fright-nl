@@ -67,6 +67,11 @@ footer a{color:var(--coral)}
 .elder{display:block;width:clamp(120px,26vw,200px);height:auto;margin:0 auto 1rem;animation:float2 5s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
 @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (min-width:800px){.blurb{display:grid;grid-template-columns:1fr 220px;gap:2rem;align-items:center}.elder{margin:0}}
+.game{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:1.6rem 1.2rem;border-radius:18px;border:2px dashed rgba(255,206,110,.7);background:radial-gradient(ellipse at 50% 0%,rgba(232,40,80,.18),rgba(6,12,16,.6))}
+.game p{color:#e8ddd6;max-width:46ch}
+.game .play-btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:clamp(1.05rem,3.6vw,1.3rem);color:#fff;text-decoration:none;border-radius:999px;padding:.85rem 1.8rem;background:linear-gradient(180deg,var(--red),#c4163a);box-shadow:0 0 0 5px rgba(255,255,255,.1),0 0 28px rgba(232,40,80,.75);transition:transform .2s}
+.game .play-btn:hover,.game .play-btn:focus-visible{transform:translateY(-3px) scale(1.03)}
+.game img{width:clamp(70px,14vw,100px);height:auto;animation:float2 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -77,6 +82,7 @@ footer a{color:var(--coral)}
   <h1 class="headline">Binnenkort<br>te zien!</h1>
   <p class="tagline">Niet alle paddenstoelen zijn even lief…</p>
   <a class="scroll" href="#film">Meer over de film ↓</a>
+  <a class="scroll" href="spel.html" style="margin-top:.8rem;border-color:rgba(255,206,110,.9)">🥨 Speel Pretzel Paniek!</a>
 </header>
 <main>
   <section class="blurb" id="film">
@@ -86,6 +92,12 @@ footer a{color:var(--coral)}
       <p>Maar wie het bos niet respecteert, komt erachter dat die kleine wezentjes een stuk minder schattig zijn dan ze lijken… Een griezelig grappige animatiefilm, nu met Nederlandstalige stemmen.</p>
     </div>
     <img class="elder" src="elder-sprite.webp" width="457" height="497" alt="De Elder Sprite uit Sprite Fright" loading="lazy">
+  </section>
+  <section class="game" id="spel" aria-label="Spel">
+    <img src="sprite.webp" width="269" height="379" alt="" loading="lazy">
+    <h2>Pretzel Paniek!</h2>
+    <p>Kun jij het kampvuur beschermen? Gooi zoute pretzels naar de sprites voor ze bij je tent komen. Pas op voor de Elder Sprite!</p>
+    <a class="play-btn" href="spel.html">🥨 Speel het spel: Pretzel Paniek!</a>
   </section>
   <section aria-label="Film">
     <div class="video" role="img" aria-label="Videoplaatshouder: de film verschijnt hier binnenkort">
