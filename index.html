@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite Fright – Nederlandstalige versie | Binnenkort te zien</title>
+<meta name="description" content="De Nederlandstalige versie van Sprite Fright, de griezelig grappige animatiefilm van Blender Studio, is binnenkort hier te bekijken. Niet alle paddenstoelen zijn even lief…">
+<meta name="theme-color" content="#070e12">
+<!-- Open Graph (Facebook). Vervang de URL's door absolute adressen zodra de site online staat. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessevanas-commits.github.io/sprite-fright-nl/">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Sprite Fright – Nederlandstalige versie: binnenkort te zien!">
+<meta property="og:description" content="Een groep tieners gaat kamperen in het bos… en ontdekt dat de schattige paddenstoelmannetjes daar minder schattig zijn dan ze lijken. Binnenkort hier te bekijken.">
+<meta property="og:image" content="https://jessevanas-commits.github.io/sprite-fright-nl/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sprite Fright – Nederlandstalige versie – binnenkort te zien">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="sprite.webp" type="image/webp">
+<link rel="preload" href="Creepster.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Creepster;src:url(Creepster.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Poppins;src:url(Poppins-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(Poppins-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(Poppins-MediumItalic.ttf) format("truetype");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Poppins;src:url(Poppins-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(Poppins-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--dark:#070e12;--dark2:#0e1a20;--cream:#fff0e4;--red:#f02643;--coral:#f8665c;--glow:#e82850;--muted:#b9c3c3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--cream);background:var(--dark);line-height:1.6;overflow-x:hidden;min-height:100vh}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:2.5rem 1.25rem 4rem;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(bg-forest-mobile.webp) center 35%/cover no-repeat;filter:brightness(.55) saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 55% at 50% 22%,rgba(4,8,10,.85),rgba(4,8,10,.25) 70%),linear-gradient(180deg,rgba(7,14,18,.2) 40%,var(--dark) 98%)}
+@media (min-width:800px){.hero::before{background-image:url(bg-forest.webp)}}
+.logo{width:min(88vw,640px);height:auto;filter:drop-shadow(0 0 28px rgba(232,40,80,.45)) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.nlv{margin-top:.6rem;font-weight:700;letter-spacing:.32em;font-size:clamp(.85rem,3.4vw,1.5rem);text-shadow:0 2px 6px #000;padding-left:.32em}
+.headline{font-family:Creepster,cursive;font-weight:400;line-height:.95;margin-top:1.6rem;font-size:clamp(3.1rem,13vw,7.5rem);letter-spacing:.02em;transform:rotate(-2deg);
+ background:linear-gradient(180deg,var(--red) 0%,var(--coral) 50%,#ec163c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 1px #19040c) drop-shadow(0 0 2px #19040c) drop-shadow(0 3px 0 #19040c) drop-shadow(0 0 18px rgba(232,40,80,.75));animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 1px #19040c) drop-shadow(0 0 2px #19040c) drop-shadow(0 3px 0 #19040c) drop-shadow(0 0 14px rgba(232,40,80,.55))}50%{filter:drop-shadow(0 0 1px #19040c) drop-shadow(0 0 2px #19040c) drop-shadow(0 3px 0 #19040c) drop-shadow(0 0 30px rgba(232,40,80,.95))}}
+.tagline{margin-top:1.4rem;font-style:italic;font-weight:500;font-size:clamp(1.05rem,4vw,1.5rem);color:#d7e8de;text-shadow:0 2px 8px #000}
+.scroll{margin-top:2.2rem;display:inline-block;color:var(--cream);text-decoration:none;font-weight:600;border:2px solid rgba(240,70,85,.85);border-radius:999px;padding:.6rem 1.4rem;background:rgba(6,12,16,.6);transition:background .2s,transform .2s}
+.scroll:hover,.scroll:focus-visible{background:rgba(240,38,67,.35);transform:translateY(-2px)}
+main{max-width:980px;margin:0 auto;padding:0 1.25rem 3rem}
+section{margin:3rem 0}
+h2{font-family:Creepster,cursive;font-weight:400;font-size:clamp(2rem,7vw,3rem);line-height:1;margin-bottom:1rem;background:linear-gradient(180deg,var(--red),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(232,40,80,.5))}
+.blurb p{font-size:clamp(1rem,2.6vw,1.15rem);color:#e8ddd6;max-width:62ch}
+.blurb p+p{margin-top:.8rem}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:3px solid rgba(240,70,85,.9);box-shadow:0 0 40px rgba(232,40,80,.35),0 20px 50px rgba(0,0,0,.6);
+ background:linear-gradient(rgba(5,10,13,.55),rgba(5,10,13,.8)),url(bg-forest-mobile.webp) center 30%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:1rem}
+.play{width:clamp(64px,14vw,110px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,var(--red),#c4163a);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 30px rgba(232,40,80,.8);animation:pulse2 2.4s ease-in-out infinite}
+.play::after{content:"";margin-left:12%;border-style:solid;border-width:calc(clamp(64px,14vw,110px)*.2) 0 calc(clamp(64px,14vw,110px)*.2) calc(clamp(64px,14vw,110px)*.32);border-color:transparent transparent transparent #fff}
+@keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.video p{font-weight:600;font-size:clamp(1rem,3vw,1.35rem);text-shadow:0 2px 6px #000}
+.video small{color:var(--muted);font-size:.9rem}
+.credits{text-align:center;border-top:2px solid rgba(240,70,85,.6);padding-top:2rem}
+.credits p{margin:.35rem 0}
+.credits .director{font-style:italic;font-weight:500;color:#e4d6d0}
+.credits .prod{font-weight:600;font-size:1.1rem}
+.credits .based{color:#d7e8de}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1.25rem 7rem}
+footer a{color:var(--coral)}
+.peek{position:fixed;right:-6px;bottom:-34px;width:clamp(90px,20vw,170px);height:auto;transform:rotate(-8deg);transform-origin:bottom center;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));pointer-events:none;z-index:5}
+@keyframes float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
+.elder{display:block;width:clamp(120px,26vw,200px);height:auto;margin:0 auto 1rem;animation:float2 5s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (min-width:800px){.blurb{display:grid;grid-template-columns:1fr 220px;gap:2rem;align-items:center}.elder{margin:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="logo-sprite-fright.webp" width="1100" height="621" alt="Sprite Fright">
+  <p class="nlv">NEDERLANDSTALIGE VERSIE</p>
+  <h1 class="headline">Binnenkort<br>te zien!</h1>
+  <p class="tagline">Niet alle paddenstoelen zijn even lief…</p>
+  <a class="scroll" href="#film">Meer over de film ↓</a>
+</header>
+<main>
+  <section class="blurb" id="film">
+    <div>
+      <h2>Over de film</h2>
+      <p>Een groep luidruchtige tieners trekt het bos in om te kamperen. Diep tussen de bomen ontdekken ze een dorpje vol schattige paddenstoelmannetjes: de sprites.</p>
+      <p>Maar wie het bos niet respecteert, komt erachter dat die kleine wezentjes een stuk minder schattig zijn dan ze lijken… Een griezelig grappige animatiefilm, nu met Nederlandstalige stemmen.</p>
+    </div>
+    <img class="elder" src="elder-sprite.webp" width="457" height="497" alt="De Elder Sprite uit Sprite Fright" loading="lazy">
+  </section>
+  <section aria-label="Film">
+    <div class="video" role="img" aria-label="Videoplaatshouder: de film verschijnt hier binnenkort">
+      <div class="play" aria-hidden="true"></div>
+      <p>De film verschijnt hier binnenkort</p>
+      <small>Nederlandstalige versie · ± 10 minuten</small>
+    </div>
+  </section>
+  <section class="credits">
+    <p class="director">Geschreven en geregisseerd door Matthew Luhn, ex-Pixar (Toy Story)</p>
+    <p class="prod">Nederlandse versie – Productie: Jesse Van As</p>
+    <p class="based">Gebaseerd op de film van Blender Studio</p>
+  </section>
+</main>
+<footer>
+  <p>Sprite Fright © Blender Foundation | <a href="https://studio.blender.org/projects/sprite-fright/" target="_blank" rel="noopener">studio.blender.org</a> – CC BY 4.0</p>
+</footer>
+<img class="peek" src="sprite.webp" width="269" height="379" alt="" aria-hidden="true">
+</body>
+</html>
