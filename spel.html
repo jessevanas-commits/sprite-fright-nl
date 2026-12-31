@@ -50,6 +50,10 @@ canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
 footer{color:var(--muted);font-size:.8rem;text-align:center;padding:.7rem 1rem 1rem}
 footer a{color:var(--coral)}
 @media (max-width:520px){header img{height:32px}#wrap{height:calc(100svh - 175px);border-radius:12px}}
+html,body{overscroll-behavior:none}
+body.playing{overflow:hidden;touch-action:none;-webkit-touch-callout:none;position:fixed;inset:0;width:100%}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.4);box-shadow:none;font-size:.95rem;padding:.55rem 1.3rem}
+#pauseBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:.55rem;pointer-events:auto;border:2px solid rgba(255,255,255,.35);background:rgba(6,12,16,.7);color:var(--cream);border-radius:999px;font:600 .85rem Poppins,sans-serif;padding:.35rem .75rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -66,13 +70,22 @@ footer a{color:var(--coral)}
     <div>Levens: <span class="lives" id="lives">❤❤❤</span></div>
   </div>
   <button id="mute" type="button" aria-pressed="false">🔊 Geluid aan</button>
+  <button id="pauseBtn" type="button" hidden>⏸ Pauze</button>
   <div class="overlay" id="start">
     <img src="sprite.webp" alt="">
     <h2>Pretzel Paniek!</h2>
     <p>De sprites sluipen naar jullie kampvuur! Tik of klik om zoute pretzels te gooien. Laat er geen enkele bij het vuur komen.</p>
     <p class="howto">Raak sprites snel na elkaar voor een combo. Pas op voor de Elder Sprite: die heeft 5 treffers nodig!</p>
+    <button class="btn" id="resumeSaved" type="button" hidden>Verder spelen</button>
     <button class="btn" id="startBtn" type="button">Start het spel</button>
-    <p class="howto">Highscore: <span id="hs1">0</span></p>
+    <p class="howto">Highscore: <span id="hs1">18.000</span></p>
+  </div>
+  <div class="overlay" id="paused" hidden>
+    <h2>Pauze</h2>
+    <p class="big">Score: <span id="pscore">0</span></p>
+    <p>Je spel staat veilig op pauze.</p>
+    <button class="btn" id="resumeBtn" type="button">Verder spelen</button>
+    <button class="btn ghost" id="quitBtn" type="button">Stoppen</button>
   </div>
   <div class="overlay" id="over" hidden>
     <h2>Game over</h2>
@@ -87,7 +100,8 @@ footer a{color:var(--coral)}
 'use strict';
 const cv=document.getElementById('game'), ctx=cv.getContext('2d'), wrap=document.getElementById('wrap');
 const $=id=>document.getElementById(id);
-const HS_KEY='pretzelPaniekHighscore', MUTE_KEY='pretzelPaniekMute';
+const HS_KEY='pretzelPaniekHighscore', MUTE_KEY='pretzelPaniekMute', HS_START=18000;
+const getHS=()=>Math.max(+localStorage.getItem(HS_KEY)||0,HS_START);
 let W=800,H=600,DPR=1;
 // ---------- assets ----------
 function load(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
@@ -131,7 +145,7 @@ function spawnSprite(){
 }
 function spawnBoss(){const k=scale(),img=A.elder,h=150*k;S.sprites.push({kind:'boss',img,x:W*(.25+Math.random()*.5),y:h*1.05,h,w:h*img.width/img.height,flip:false,vy:(20+difficulty()*14)*k,phase:0,wob:30,hp:5,maxhp:5,pop:1,born:S.t,hitT:0});
  floatText(W/2,H*.3,'De Elder Sprite komt eraan!','#ffce6e',1.8);}
-function reset(){Object.assign(S,{state:'play',score:0,lives:3,combo:0,comboT:0,t:0,spawnT:.6,bossT:35,sprites:[],pretzels:[],parts:[],floats:[],hits:0,spawned:0,shake:0});updHud();}
+function reset(){setPlaying(true);guardHistory();last=performance.now();Object.assign(S,{state:'play',score:0,lives:3,combo:0,comboT:0,t:0,spawnT:.6,bossT:35,sprites:[],pretzels:[],parts:[],floats:[],hits:0,spawned:0,shake:0});updHud();}
 function updHud(){$('score').textContent=S.score;$('lives').textContent='❤'.repeat(Math.max(0,S.lives))+'♡'.repeat(Math.max(0,3-S.lives));$('combo').textContent=S.combo>1?'×'+S.combo+' combo!':'';}
 function floatText(x,y,txt,col='#fff0e4',life=1){S.floats.push({x,y,txt,col,life,max:life});}
 function puff(x,y,n=26,big=false){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(60+Math.random()*(big?260:180))*scale();
@@ -145,7 +159,30 @@ let aim={x:null,y:null};cv.addEventListener('pointermove',e=>{const r=cv.getBoun
 $('mute').addEventListener('click',e=>{e.stopPropagation();setMute(!muted);if(!muted){audio();SFX.pop();}});
 $('startBtn').addEventListener('click',()=>{audio();$('start').hidden=true;reset();});
 $('againBtn').addEventListener('click',()=>{audio();$('over').hidden=true;reset();});
-document.addEventListener('visibilitychange',()=>{last=performance.now();});
+// ---------- swipe protection, pause & resume ----------
+const SAVE_KEY='pretzelPaniekSave';
+function setPlaying(on){document.body.classList.toggle('playing',on);$('pauseBtn').hidden=!on;}
+function saveGame(){if(S.state!=='play'&&S.state!=='pause'){localStorage.removeItem(SAVE_KEY);return;}
+  localStorage.setItem(SAVE_KEY,JSON.stringify({score:S.score,lives:S.lives,t:S.t,bossT:S.bossT,ts:Date.now()}));}
+function loadSave(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.lives>0&&Date.now()-d.ts<6*3600e3)return d;}catch(e){}return null;}
+function pause(){if(S.state!=='play')return;S.state='pause';$('pscore').textContent=S.score;$('paused').hidden=false;setPlaying(false);saveGame();}
+function resume(){if(S.state!=='pause')return;audio();$('paused').hidden=true;S.state='play';last=performance.now();setPlaying(true);guardHistory();}
+// keep an extra history entry so a back-swipe only pauses instead of leaving the page
+let guarded=false;function guardHistory(){if(!guarded){history.pushState({pp:1},'');guarded=true;}}
+window.addEventListener('popstate',()=>{guarded=false;if(S.state==='play'||S.state==='pause'){pause();guardHistory();}});
+// block page scroll / pull-to-refresh / edge swipes while playing
+['touchstart','touchmove'].forEach(ev=>document.addEventListener(ev,e=>{if(S.state==='play'&&!e.target.closest('button'))e.preventDefault();},{passive:false}));
+document.addEventListener('gesturestart',e=>e.preventDefault());
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('beforeunload',e=>{saveGame();if(S.state==='play'||S.state==='pause'){e.preventDefault();e.returnValue='';}});
+window.addEventListener('pagehide',saveGame);
+document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)pause();});
+window.addEventListener('blur',pause);
+setInterval(()=>{if(S.state==='play')saveGame();},2000);
+$('pauseBtn').addEventListener('click',e=>{e.stopPropagation();pause();});
+$('resumeBtn').addEventListener('click',resume);
+$('quitBtn').addEventListener('click',()=>{$('paused').hidden=true;S.lives=0;gameOver();});
+$('resumeSaved').addEventListener('click',()=>{const d=loadSave();audio();$('start').hidden=true;reset();if(d){Object.assign(S,{score:d.score,lives:d.lives,t:d.t,bossT:d.bossT});updHud();}});
 // ---------- update ----------
 function hitTest(p,s){const cx=s.x,cy=s.y-s.h*.45,rr=Math.max(s.w,s.h)*.42+p.r;return (p.x-cx)**2+(p.y-cy)**2<rr*rr;}
 function update(dt){
@@ -172,9 +209,9 @@ function update(dt){
   for(const f of S.floats){f.life-=dt;f.y-=40*dt;}S.floats=S.floats.filter(f=>f.life>0);
   if(S.shake>0)S.shake-=dt;
 }
-function gameOver(){S.state='over';SFX.over();const hs=+localStorage.getItem(HS_KEY)||0;$('final').textContent=S.score;
-  if(S.score>hs){localStorage.setItem(HS_KEY,S.score);$('newhs').textContent='Nieuwe highscore! 🎉';}else $('newhs').textContent='Highscore: '+hs;
-  $('hs1').textContent=Math.max(hs,S.score);setTimeout(()=>{$('over').hidden=false;},450);}
+function gameOver(){S.state='over';setPlaying(false);localStorage.removeItem(SAVE_KEY);SFX.over();const hs=getHS();$('final').textContent=S.score;
+  if(S.score>hs){localStorage.setItem(HS_KEY,S.score);$('newhs').textContent='Nieuwe highscore! 🎉';}else $('newhs').textContent='Highscore: '+hs.toLocaleString('nl-BE');
+  $('hs1').textContent=Math.max(hs,S.score).toLocaleString('nl-BE');setTimeout(()=>{$('over').hidden=false;},450);}
 // ---------- drawing ----------
 function drawBg(){const img=A.bg; if(img){const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;ctx.drawImage(img,(W-w)/2,(H-h)*.35,w,h);}
   else{ctx.fillStyle='#0e1a20';ctx.fillRect(0,0,W,H);}
@@ -223,7 +260,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);dr
 // ---------- boot ----------
 Promise.all([load(window.innerWidth<800?'bg-forest-mobile.webp':'bg-forest.webp'),load('sprite.webp'),load('elder-sprite.webp')]).then(([bg,sp,el])=>{
   A.bg=bg;A.elder=el||sp;A.variants=[sp,tinted(sp,'#7a3cff',.28),tinted(sp,'#2fa0ff',.22),tinted(sp,'#ffb020',.2)];
-  $('hs1').textContent=+localStorage.getItem(HS_KEY)||0;setMute(muted);resize();requestAnimationFrame(loop);
+  $('hs1').textContent=getHS().toLocaleString('nl-BE');{const d=loadSave();if(d){$('resumeSaved').hidden=false;$('resumeSaved').textContent='Verder spelen (score '+d.score+')';}}setMute(muted);resize();requestAnimationFrame(loop);
   window.__gameReady=true;});
 })();
 </script>
